@@ -197,7 +197,7 @@ export class ColorEditor extends React.PureComponent<
     if (!colorData) {
       return null;
     }
-    const colorButtons = colorData.shades.map((shade) => {
+    const colorButtons = colorData.shades.map((shade, index) => {
       let borderStyle;
       if (shade.value === '#ffffff') {
         borderStyle = '0.1px solid #eeeff1';
@@ -214,13 +214,14 @@ export class ColorEditor extends React.PureComponent<
             ? 'inset 0 0 0 1px #ffffff, 0 0 0 1px #ff0000'
             : 'none',
       };
+      const id = shade.id ?? shade.key ?? index;
 
       if (TypeName === 'Custom') {
         return (
-          <tr key={`custom-color-row-${shade.id}`}>
+          <tr key={`custom-color-row-${id}`}>
             <td
               className="mocp mcp-color-editor-cell"
-              key={`custom-color-${shade.id}`}
+              key={`custom-color-${id}`}
               onClick={() => this._onSelectColor(shade.value)}
               onMouseDown={preventEventDefault}
               onMouseEnter={preventEventDefault}
@@ -233,7 +234,7 @@ export class ColorEditor extends React.PureComponent<
         return (
           <td
             className="mocp mcp-color-editor-cell"
-            key={`custom-color-${shade.id}`}
+            key={`custom-color-${id}`}
             onClick={() => this._onSelectColor(shade.value)}
             onMouseDown={preventEventDefault}
             onMouseEnter={preventEventDefault}
@@ -244,11 +245,7 @@ export class ColorEditor extends React.PureComponent<
       }
     });
     if (TypeName == 'Custom') {
-      return (
-        <tr>
-          <td className="mocp mcp-color-editor-column">{colorButtons}</td>
-        </tr>
-      );
+      return <>{colorButtons}</>;
     } else {
       return <tr className="mocp mcp-color-editor-column">{colorButtons}</tr>;
     }
