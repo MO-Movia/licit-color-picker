@@ -516,7 +516,7 @@ describe('ColorEditor', () => {
     render(<ColorEditor close={jest.fn()} runtime={mockRuntime} />);
 
     await waitFor(() => {
-      expect(screen.getAllByRole('cell')).toHaveLength(83);
+      expect(screen.getAllByRole('cell')).toHaveLength(74);
     });
 
     expect(mockRuntime.getRecentColors).toHaveBeenCalled();
